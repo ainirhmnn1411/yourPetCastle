@@ -4,9 +4,56 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Your Pet Castle</title>
+  <meta name="description" content="A pet hotel for cats, dogs and small pets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Grenze+Gotisch:wght@600&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Your Pet Castle</h1>
-  <p>Coming soon!</p>
+  <header>
+    <a class="brand" href="#home">Your Pet Castle</a>
+    <nav id="nav" aria-label="Main"></nav>
+  </header>
+  <main id="main" tabindex="-1"><p>Loading…</p></main>
+  <footer>This is a practice project, not a real pet hotel. Please don't enter real personal details.</footer>
+
+  <!-- The castle picture shown on the home page. Each part links to booking. -->
+  <template id="castle">
+    <svg class="castle" viewBox="0 0 900 500" role="group" aria-label="Castle with a cat tower, a dog hall and a small pet cottage">
+      <ellipse cx="450" cy="492" rx="640" ry="62" fill="#3f8f63"/>
+      <a href="#book/cat" aria-label="Book a cat room">
+        <path d="M60 170 160 20 260 170z" fill="#b3245a"/><path d="M160 20v-18l40 9-40 9" fill="#ffb52e"/>
+        <path d="M80 170h160v290H80z" fill="#cfc6e3"/><path d="M80 170h24v290H80z" fill="#b8acd4"/>
+        <path class="win" d="M115 300v-55a45 45 0 0 1 90 0v55z"/>
+        <path d="M130 300v-52l8-22 14 12h16l14-12 8 22v52z" fill="#3b1f4a"/>
+        <circle cx="149" cy="258" r="5" fill="#ffb52e"/><circle cx="171" cy="258" r="5" fill="#ffb52e"/><path d="M155 269h10l-5 6z" fill="#f29bb7"/>
+        <path d="M108 300h104v12H108z" fill="#8f80b3"/><text x="160" y="372">Cats</text>
+      </a>
+      <a href="#book/dog" aria-label="Book a dog room">
+        <path d="M240 210h50v-34h44v34h50v-34h44v34h44v-34h44v34h50v-34h44v34h50v250H240z" fill="#e0d9ef"/>
+        <path d="M240 210h420v14H240z" fill="#b8acd4"/>
+        <path class="win" d="M365 460V345a85 85 0 0 1 170 0v115z"/>
+        <path d="M388 460c0-46 24-66 62-66s62 20 62 66z" fill="#8a4b22"/>
+        <ellipse cx="450" cy="366" rx="46" ry="43" fill="#a65f2e"/>
+        <path d="M408 340c-26 4-28 50-12 62 14-6 20-34 22-54zM492 340c26 4 28 50 12 62-14-6-20-34-22-54z" fill="#6b3414"/>
+        <ellipse cx="450" cy="382" rx="25" ry="20" fill="#f3dcc4"/><ellipse cx="450" cy="372" rx="10" ry="7" fill="#3b1f4a"/>
+        <circle cx="432" cy="354" r="5" fill="#3b1f4a"/><circle cx="468" cy="354" r="5" fill="#3b1f4a"/>
+        <path d="M442 389h16v9a8 8 0 0 1-16 0z" fill="#e0567f"/><text x="450" y="248">Dogs</text>
+      </a>
+      <a href="#book/small" aria-label="Book a small pet room">
+        <path d="M636 300 740 190l104 110z" fill="#b3245a"/><path d="M660 300h160v160H660z" fill="#cfc6e3"/><path d="M796 300h24v160h-24z" fill="#b8acd4"/>
+        <path class="win" d="M700 410v-34a40 40 0 0 1 80 0v34z"/>
+        <path d="M722 372c-12-34-4-50 4-48s10 24 10 42M758 372c12-34 4-50-4-48s-10 24-10 42" fill="#fff"/>
+        <ellipse cx="740" cy="388" rx="27" ry="25" fill="#fff"/><path d="M713 388h54v22h-54z" fill="#fff"/>
+        <circle cx="731" cy="384" r="4" fill="#3b1f4a"/><circle cx="749" cy="384" r="4" fill="#3b1f4a"/><path d="M736 392h8l-4 5z" fill="#e0567f"/>
+        <path d="M694 410h92v10h-92z" fill="#8f80b3"/><text x="740" y="447">Small pets</text>
+      </a>
+    </svg>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
