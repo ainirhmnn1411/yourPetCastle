@@ -61,6 +61,12 @@ async function loadMe() {
 
 // ---------- Pages ----------
 const pages = {
+  help() {
+    return { html: `<h1>Help center</h1>
+      <h2>How do I book?</h2><p>Log in, add your pet, then choose <a href="#book">Book a stay</a>.</p>
+      <h2>How do I cancel?</h2><p>Open <a href="#bookings">My stays</a> and cancel any time before check-in day.</p>
+      <h2>How do I pay?</h2><p>Pay at the counter when you arrive.</p>` };
+  },
   async home() {
     const rooms = await ask(db.from("rooms").select("*").order("id"));
     return { html: `
@@ -165,7 +171,7 @@ const pages = {
     const [list, pets, rooms] = await Promise.all([
       ask(db.from("bookings").select("*").eq("owner_id", me.id).order("check_in", { ascending: false })),
       ask(db.from("pets").select("*")), ask(db.from("rooms").select("*"))]);
-    return { html: `<h1>My bookings</h1>
+    return { html: `<h1>My stays</h1>
         ${list.length ? bookingTable(list, pets, rooms, b => ["pending", "confirmed"].includes(b.status) && b.check_in > day()
           ? `<button class="btn plain" data-id="${b.id}">Cancel booking</button>` : "") : "<p>No bookings yet.</p>"}
         <p><a class="btn" href="#book">Book a stay</a></p>`,
@@ -205,10 +211,15 @@ function bookingTable(list, pets, rooms, actions, people) {
 
 // ---------- Page switching ----------
 function drawNav(page) {
-  const links = me ? [["pets", "My pets"], ["book", "Book a stay"], ["bookings", "My bookings"], ...(me.is_admin ? [["admin", "Front desk"]] : [])]
-                   : [["login", "Log in"], ["register", "Register"]];
-  nav.innerHTML = links.map(([k, t]) => `<a href="#${k}" ${k === page ? 'aria-current="page"' : ""}>${t}</a>`).join("") + (me ? "<button>Log out</button>" : "");
-  const out = nav.querySelector("button");
+  const link = ([key, text]) => `<a href="#${key}" ${key === page ? 'aria-current="page"' : ""}>${text}</a>`;
+  const links = [["book", "Book a stay"], ["bookings", "My stays"]];
+  if (me) links.push(["pets", "My pets"]);
+  if (me?.is_admin) links.push(["admin", "Front desk"]);
+  nav.innerHTML = links.map(link).join("");
+
+  const account = document.getElementById("account");
+  account.innerHTML = (me ? "<button>Log out</button>" : link(["login", "Log in"])) + `<a class="help" href="#help">Help center</a>`;
+  const out = account.querySelector("button");
   if (out) out.onclick = async () => { await db.auth.signOut({ scope: "local" }); me = null; go("home"); };
 }
 async function show() {
